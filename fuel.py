@@ -1,25 +1,33 @@
-Type_of_fuel = input("chose fuel type fuel95 or fuel91 or Diesel :")
-Distance = eval(input("enter the distance in km :"))
-if Type_of_fuel == "fuel95" or Type_of_duel == "fuel91":
-    if Distance > 500:
+fuel = input("Enter fuel type (fuel95, fuel91, Diesel): ")
+distance = float(input("Enter distance in km: "))
+
+if distance <= 0:
+    print("خطأ: المسافة يجب أن تكون موجبة")
+elif fuel == "fuel95" or fuel == "fuel91":
+    if distance > 500:
         print("high consumption")
-    elif Distance >= 400:
+    elif distance >= 400:
         print("moderate consumption")
     else:
         print("low consumption")
-else:
-    if Distance > 600:
+
+    if fuel == "fuel95":
+        total = 2.33 * (distance / 12)
+    else:
+        total = 2.18 * (distance / 12)
+
+    print("السعر الإجمالي:", round(total, 2), "SAR")
+
+elif fuel == "Diesel":
+    if distance > 600:
         print("high consumption Diesel")
-    elif Distance >= 400:
+    elif distance >= 400:
         print("moderate consumption Diesel")
     else:
         print("low consumption Diesel")
 
-if Type_of_fuel == "fuel95":
-    total = 2.33 * (Distance / 12)
-elif Type_of_fuel == "fuel91":
-    total = 2.18 * (Distance / 12)
-else:
-    total = 1.79 * (Distance / 12)
+    total = 1.79 * (distance / 15)
+    print("السعر الإجمالي:", round(total, 2), "SAR")
 
-print("total price =", total, "SAR")
+else:
+    print("نوع الوقود غير صحيح")
